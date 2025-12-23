@@ -1,0 +1,380 @@
+.app-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+  font-size: 1.8rem;
+}
+
+.description {
+  text-align: center;
+  color: #7f8c8d;
+  margin-bottom: 1.5rem;
+}
+
+/* 분할 뷰 레이아웃 */
+.split-view {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1rem;
+  min-height: 450px;
+}
+
+/* 패널 공통 스타일 */
+.tree-panel,
+.file-panel {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 12px 16px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.file-count {
+  font-size: 0.85rem;
+  opacity: 0.9;
+  font-weight: normal;
+}
+
+/* 트리 패널 */
+.tree-container {
+  flex: 1;
+  padding: 0.5rem;
+  overflow-y: auto;
+}
+
+.tree-container .rct-tree-root {
+  background: transparent;
+  min-height: 100%;
+}
+
+.tree-container .rct-tree-item-title-container {
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+  font-size: 0.9rem;
+  cursor: grab;
+}
+
+.tree-container .rct-tree-item-title-container:active {
+  cursor: grabbing;
+}
+
+.tree-container .rct-tree-item-title-container:hover {
+  background: #f0f4ff;
+}
+
+.tree-container .rct-tree-item-title-container-selected {
+  background: #e8efff !important;
+  border-left: 3px solid #667eea;
+}
+
+/* 드롭 타겟 스타일 (외부 드래그) */
+.tree-container .rct-tree-item-title-container.drop-target {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white !important;
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* 드롭 타겟 스타일 (트리 내부 드래그) */
+.tree-container .rct-tree-item-title-container-dragging-over {
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%) !important;
+  color: white !important;
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(72, 187, 120, 0.4);
+}
+
+.tree-container .rct-tree-item-arrow {
+  color: #667eea;
+}
+
+/* 트리 내부 드래그 라인 표시 */
+.tree-container .rct-tree-item-dragging-between-line {
+  background: #667eea;
+  height: 3px;
+  border-radius: 2px;
+}
+
+/* 드래그 고스트 이미지 */
+.drag-ghost {
+  position: absolute;
+  top: -1000px;
+  left: -1000px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  white-space: nowrap;
+}
+
+/* 파일 패널 */
+.file-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.file-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.file-table thead {
+  position: sticky;
+  top: 0;
+  background: #f8f9fa;
+}
+
+.file-table th {
+  text-align: left;
+  padding: 10px 12px;
+  color: #5a6c7d;
+  font-weight: 600;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.file-table th:nth-child(2),
+.file-table th:nth-child(3) {
+  width: 100px;
+  text-align: right;
+}
+
+.file-row {
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.file-row:hover {
+  background: #f8f9fa;
+}
+
+.file-row.selected {
+  background: linear-gradient(135deg, #e8efff 0%, #f0e6ff 100%);
+}
+
+.file-row td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.file-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.drag-handle {
+  color: #adb5bd;
+  cursor: grab;
+  font-size: 1rem;
+  user-select: none;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.file-row:hover .drag-handle {
+  color: #667eea;
+}
+
+.file-icon {
+  font-size: 1rem;
+}
+
+/* 드래그 중인 행 */
+.file-row[draggable="true"] {
+  cursor: grab;
+}
+
+.file-row[draggable="true"]:active {
+  cursor: grabbing;
+  opacity: 0.5;
+}
+
+.file-size,
+.file-date {
+  text-align: right;
+  color: #7f8c8d;
+  font-size: 0.85rem;
+}
+
+/* 빈 폴더 */
+.empty-folder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #adb5bd;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.empty-folder p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* 선택 정보 바 */
+.selection-info {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* 정보 박스 */
+.info-box {
+  margin-top: 1.5rem;
+  padding: 1.2rem 1.5rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border-left: 4px solid #667eea;
+}
+
+.info-box h3 {
+  margin: 0 0 0.8rem 0;
+  color: #2c3e50;
+  font-size: 1rem;
+}
+
+.info-box ul {
+  margin: 0;
+  padding-left: 1.5rem;
+  color: #5a6c7d;
+}
+
+.info-box li {
+  padding: 0.2rem 0;
+  font-size: 0.9rem;
+}
+
+/* 다크모드 지원 */
+@media (prefers-color-scheme: dark) {
+  .app-container {
+    background: #1a1a2e;
+  }
+
+  h1 {
+    color: #e8e8e8;
+  }
+
+  .description {
+    color: #a0a0a0;
+  }
+
+  .tree-panel,
+  .file-panel {
+    background: #16213e;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .tree-container .rct-tree-item-title-container {
+    color: #e8e8e8;
+  }
+
+  .tree-container .rct-tree-item-title-container:hover {
+    background: #1f3460;
+  }
+
+  .tree-container .rct-tree-item-title-container-selected {
+    background: #1f3460 !important;
+  }
+
+  .tree-container .rct-tree-item-title-container.drop-target {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  }
+
+  .tree-container .rct-tree-item-title-container-dragging-over {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%) !important;
+  }
+
+  .drag-handle {
+    color: #5a6a7a;
+  }
+
+  .file-row:hover .drag-handle {
+    color: #667eea;
+  }
+
+  .file-table thead {
+    background: #1f3460;
+  }
+
+  .file-table th {
+    color: #a0a0a0;
+    border-bottom-color: #2a4a7a;
+  }
+
+  .file-row:hover {
+    background: #1f3460;
+  }
+
+  .file-row.selected {
+    background: linear-gradient(135deg, #1f3460 0%, #2a3a5a 100%);
+  }
+
+  .file-row td {
+    color: #e8e8e8;
+    border-bottom-color: #2a4a7a;
+  }
+
+  .file-size,
+  .file-date {
+    color: #8a9aaa;
+  }
+
+  .empty-folder {
+    color: #5a6a7a;
+  }
+
+  .info-box {
+    background: #16213e;
+  }
+
+  .info-box h3 {
+    color: #e8e8e8;
+  }
+
+  .info-box ul {
+    color: #b0b0b0;
+  }
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .split-view {
+    grid-template-columns: 1fr;
+  }
+
+  .tree-panel {
+    max-height: 250px;
+  }
+}
